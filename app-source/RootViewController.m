@@ -6,7 +6,9 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"DropIPA";
-    self.view.backgroundColor = [UIColor systemBackgroundColor];
+    
+    // Заменяем systemBackgroundColor на белый цвет (работает везде)
+    self.view.backgroundColor = [UIColor whiteColor];
 
     // Заголовок на экране
     UILabel *titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(20, 100, self.view.bounds.size.width - 40, 40)];
@@ -20,7 +22,10 @@
     installButton.frame = CGRectMake(50, 180, self.view.bounds.size.width - 100, 50);
     [installButton setTitle:@"Выбрать IPA файл" forState:UIControlStateNormal];
     installButton.titleLabel.font = [UIFont systemFontOfSize:20];
-    installButton.backgroundColor = [UIColor systemBlueColor];
+    
+    // Заменяем systemBlueColor на стандартный синий
+    installButton.backgroundColor = [UIColor colorWithRed:0.0 green:0.47 blue:1.0 alpha:1.0];
+    
     [installButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     installButton.layer.cornerRadius = 10;
     [installButton addTarget:self action:@selector(selectIPA) forControlEvents:UIControlEventTouchUpInside];
@@ -35,13 +40,8 @@
 }
 
 - (void)selectIPA {
-    UIDocumentPickerViewController *picker;
-    if (@available(iOS 14.0, *)) {
-        picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeItem] asCopy:YES];
-    } else {
-        // Для iOS 12
-        picker = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:@[@"com.apple.ipa", @"public.data"] inMode:UIDocumentPickerModeImport];
-    }
+    // Используем старый метод выбора документов, который работает на iOS 12
+    UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:@[@"com.apple.ipa", @"public.data"] inMode:UIDocumentPickerModeImport];
     picker.delegate = self;
     [self presentViewController:picker animated:YES completion:nil];
 }
@@ -50,10 +50,9 @@
     NSURL *ipaURL = urls.firstObject;
     if (ipaURL) {
         self.statusLabel.text = [NSString stringWithFormat:@"Выбран файл: %@", ipaURL.lastPathComponent];
-        self.statusLabel.textColor = [UIColor systemGreenColor];
+        // Заменяем systemGreenColor
+        self.statusLabel.textColor = [UIColor colorWithRed:0.0 green:0.6 blue:0.0 alpha:1.0];
         
-        // Здесь в будущем мы добавим реальный вызов установки
-        // Пока что просто показываем, что файл выбран
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Файл выбран" message:@"Теперь сюда нужно добавить код установки." preferredStyle:UIAlertControllerStyleAlert];
         [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
