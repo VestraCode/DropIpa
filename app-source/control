@@ -1,0 +1,9 @@
+Package: com.vestracode.dropipa
+Name: DropIPA
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: A simple standalone IPA installer app for iOS 12.
+Maintainer: VestraCode
+Author: VestraCode
+Section: Applications
+Depends: mobilesubstrate, firmware (>= 12.0)
